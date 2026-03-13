@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMT Engineering Apprenticeship — Modular Learner Journey</title>
+  <!--
+  =============================================================
+  EDITING GUIDE
+  =============================================================
+
+  MODULE TITLES       — edit text inside <div class="mtitle">
+  MODULE SUBTITLES    — edit text inside <div class="msub">
+  MONTH LABELS        — edit text inside <div class="mnum">
+  YEAR DESCRIPTIONS   — edit text inside <div class="year-desc">
+  NOTICE BOXES        — edit text inside <div class="notice amber"> or <div class="notice purple">
+  TAB LABELS          — edit text inside <div class="tab ...">
+  SECTION LABELS      — edit text inside <div class="sec-label">
+
+  CARD COLOURS
+    blue   = core curriculum (Year 1)
+    teal   = applied / advanced core units (Year 2–3)
+    amber  = option pathway allocated time (dashed border)
+    purple = EPA mocks and end-point assessment
+    gray   = review, reflection, portfolio, gateway
+
+  BADGES
+    <span class="badge c">Coaching</span>    — monthly coaching visit
+    <span class="badge t">Tripartite</span>  — quarterly tripartite review
+
+  ADDING A CARD
+    Copy any card block from <div class="card ..."> to its closing </div>
+    Paste in the correct grid position
+    Update mnum, mtitle, msub and badges
+
+  REMOVING A CARD
+    Delete the entire block from <div class="card ..."> to its closing </div>
+
+  =============================================================
+  -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f9f8f4;
+      color: #2c2c2a;
+      padding: 32px 24px;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .prog-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      color: #2c2c2a;
+      margin-bottom: 5px;
+    }
+
+    .prog-sub {
+      font-size: 12px;
+      color: #5f5e5a;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid #d3d1c7;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #b4b2a9;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      background: #eeede8;
+      color: #5f5e5a;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .tab.active {
+      background: #ffffff;
+      color: #2c2c2a;
+      border-color: #888780;
+    }
+
+    .tab:hover:not(.active) { background: #e4e3de; }
+
+    /* ── Panels ── */
+    .panel { display: none; padding-top: 16px; }
+    .panel.active { display: block; }
+
+    .year-desc {
+      font-size: 12px;
+      color: #5f5e5a;
+      margin-bottom: 14px;
+      line-height: 1.6;
+      border-left: 3px solid #d3d1c7;
+      padding-left: 10px;
+    }
+
+    /* ── Notice boxes ── */
+    .notice {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 11px;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .notice.amber  { background: #faeeda; border: 1px solid #854f0b; color: #633806; }
+    .notice.purple { background: #eeedfe; border: 1px solid #534ab7; color: #3c3489; }
+
+    /* ── Section labels ── */
+    .sec-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #888780;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 16px 0 8px;
+    }
+
+    /* ── Grids ── */
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+
+    /* ── Cards ── */
+    .card {
+      border-radius: 8px;
+      border: 1px solid;
+      padding: 10px 11px;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.blue   { background: #e6f1fb; border-color: #185fa5; }
+    .card.teal   { background: #e1f5ee; border-color: #0f6e56; }
+    .card.amber  { background: #faeeda; border-color: #854f0b; border-style: dashed; }
+    .card.purple { background: #eeedfe; border-color: #534ab7; }
+    .card.gray   { background: #f1efe8; border-color: #888780; }
+
+    .mnum { font-size: 10px; font-weight: 700; margin-bottom: 3px; }
+    .card.blue   .mnum { color: #185fa5; }
+    .card.teal   .mnum { color: #0f6e56; }
+    .card.amber  .mnum { color: #854f0b; }
+    .card.purple .mnum { color: #534ab7; }
+    .card.gray   .mnum { color: #5f5e5a; }
+
+    .mtitle { font-size: 11px; font-weight: 700; line-height: 1.35; margin-bottom: 3px; }
+    .card.blue   .mtitle { color: #0c447c; }
+    .card.teal   .mtitle { color: #085041; }
+    .card.amber  .mtitle { color: #633806; }
+    .card.purple .mtitle { color: #3c3489; }
+    .card.gray   .mtitle { color: #444441; }
+
+    .msub { font-size: 10px; color: #5f5e5a; line-height: 1.4; }
+    .card.amber .msub { color: #854f0b; opacity: 0.85; }
+
+    /* ── Badges ── */
+    .badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 7px; }
+
+    .badge { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 8px; line-height: 1.4; }
+    .badge.c { background: #dbeafe; color: #1e3a8a; }
+    .badge.t { background: #ede9fe; color: #4c1d95; }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: #d3d1c7; margin: 16px 0 12px; }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #d3d1c7;
+    }
+
+    .leg { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #5f5e5a; }
+
+    .dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+    .dot.blue   { background: #378add; }
+    .dot.teal   { background: #1d9e75; }
+    .dot.amber  { background: #ba7517; }
+    .dot.purple { background: #7f77dd; }
+    .dot.gray   { background: #888780; }
+
+    /* ── Print ── */
+    @media print {
+      body { background: white; padding: 16px; }
+      .tabs { display: none; }
+      .panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="prog-title">EMT Engineering Apprenticeship — Modular Learner Journey</div>
+  <div class="prog-sub">36 months on-programme + 4 months EPA &nbsp;·&nbsp; Coaching visit every month &nbsp;·&nbsp; Tripartite review every quarter</div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show(0)">Year 1 — Core foundations (M1–M12)</div>
+    <div class="tab" onclick="show(1)">Year 2 — Applied maintenance (M13–M24)</div>
+    <div class="tab" onclick="show(2)">Year 3 + EPA (M25–M40)</div>
+  </div>
+
+  <!-- ══════════════════════════════════════ YEAR 1 -->
+  <div class="panel active" id="p0">
+    <div class="year-desc">
+      Build core engineering understanding and safe working habits before apprentices interact deeply with equipment.
+      All modules map to core duties D1–D5. Coaching every month. Tripartite every quarter (M3, M6, M9, M12).
+    </div>
+
+    <div class="grid4">
+
+      <div class="card blue">
+        <div><div class="mnum">Month 1</div><div class="mtitle">Induction &amp; H&amp;S</div><div class="msub">PPE, workshop rules, PTW intro</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 2</div><div class="mtitle">Engineering maths &amp; science</div><div class="msub">Measurement, units, calculations</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 3</div><div class="mtitle">Materials &amp; drawings</div><div class="msub">Identify materials, read drawings</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 4</div><div class="mtitle">Workshop practices &amp; tools</div><div class="msub">Hand &amp; power tools, routine tasks</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 5</div><div class="mtitle">H&amp;S applied</div><div class="msub">Risk assessment, safe systems, PTW (D4)</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 6</div><div class="mtitle">Foundation mechanical</div><div class="msub">Bearings, gearboxes, inspection</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 7</div><div class="mtitle">Foundation electrical</div><div class="msub">Basic circuits, motors, wiring</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 8</div><div class="mtitle">Combined mech &amp; elec</div><div class="msub">Fault finding, correct small faults</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 9</div><div class="mtitle">Fluid power intro</div><div class="msub">Pneumatics &amp; hydraulics basics</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 10</div><div class="mtitle">Maintenance techniques</div><div class="msub">Preventive maintenance, job records (D7)</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card blue">
+        <div><div class="mnum">Month 11</div><div class="mtitle">Workshop integration</div><div class="msub">Combine skills, sample equipment</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card gray">
+        <div><div class="mnum">Month 12</div><div class="mtitle">Year 1 review &amp; reflection</div><div class="msub">Portfolio evidence, workplace assessment</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <div class="leg"><div class="dot blue"></div>Core curriculum (D1–D5)</div>
+      <div class="leg"><div class="dot gray"></div>Review &amp; reflection</div>
+      <div class="leg"><div class="dot purple"></div>Tripartite — quarterly (M3, M6, M9, M12)</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ YEAR 2 -->
+  <div class="panel" id="p1">
+    <div class="year-desc">
+      Apply and deepen maintenance skills across mechanical, electrical and fluid systems. Covers core duties D1–D8 fully.
+      Option pathway time allocated from Month 22. Tripartite every quarter (M15, M18, M21, M24).
+    </div>
+
+    <div class="notice amber">
+      Option pathway time is allocated from Month 22. The 5 duties covered will be determined by the learner's chosen discipline.
+      Content is not specified here — it is agreed with the employer at enrolment.
+    </div>
+
+    <div class="grid4">
+
+      <div class="card teal">
+        <div><div class="mnum">Month 13</div><div class="mtitle">Mechanical systems</div><div class="msub">Advanced gearboxes, drive systems</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 14</div><div class="mtitle">Electrical systems</div><div class="msub">Motors, sensors, fault diagnosis</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 15</div><div class="mtitle">Fluid power</div><div class="msub">Advanced pneumatics &amp; hydraulics</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 16</div><div class="mtitle">Maintenance planning</div><div class="msub">Scheduling, documentation (D7)</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 17</div><div class="mtitle">Condition monitoring</div><div class="msub">Vibration, temperature, data collection</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 18</div><div class="mtitle">Fault diagnosis</div><div class="msub">Root cause analysis, repeated faults</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 19</div><div class="mtitle">Combined systems &amp; job close-out</div><div class="msub">Mech &amp; elec integration, handover (D5, D6)</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 20</div><div class="mtitle">PLC basics</div><div class="msub">Control systems, simple logic</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 21</div><div class="mtitle">Advanced PLC &amp; automation</div><div class="msub">Sensors, controllers, troubleshoot</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card amber">
+        <div><div class="mnum">Month 22</div><div class="mtitle">Pathway — allocated time</div><div class="msub">Discipline-specific duty 1 of 5</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card amber">
+        <div><div class="mnum">Month 23</div><div class="mtitle">Pathway — allocated time</div><div class="msub">Discipline-specific duty 2 of 5</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card gray">
+        <div><div class="mnum">Month 24</div><div class="mtitle">Year 2 review &amp; reflection</div><div class="msub">Portfolio update, workplace assessment</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <div class="leg"><div class="dot teal"></div>Applied maintenance (D1–D8)</div>
+      <div class="leg"><div class="dot amber"></div>Option pathway — allocated time (discipline TBC)</div>
+      <div class="leg"><div class="dot gray"></div>Review &amp; reflection</div>
+      <div class="leg"><div class="dot purple"></div>Tripartite — quarterly (M15, M18, M21, M24)</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ YEAR 3 + EPA -->
+  <div class="panel" id="p2">
+    <div class="year-desc">
+      Advanced core units alongside option pathway completion (duties 3–5). EPA mock sequence 3 months before gateway, then formal EPA.
+      Tripartite every quarter (M27, M30, M33, M36).
+    </div>
+
+    <div class="notice amber">
+      Option pathway allocated time continues in Year 3, completing the remaining 3 of 5 discipline-specific duties.
+      Content confirmed with employer at enrolment.
+    </div>
+
+    <div class="notice purple">
+      EPA mock sequence at Months 34–36 — 3 months before gateway at Month 37.
+      Each mock mirrors a live EPA method: knowledge test, practical observation, professional discussion.
+    </div>
+
+    <div class="sec-label">Advanced core &amp; option pathway completion (M25–M33)</div>
+    <div class="grid3">
+
+      <div class="card teal">
+        <div><div class="mnum">Month 25</div><div class="mtitle">Automation systems</div><div class="msub">Advanced PLC, robotics intro</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 26</div><div class="mtitle">Predictive maintenance</div><div class="msub">Condition-based monitoring (D8)</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 27</div><div class="mtitle">Root cause analysis</div><div class="msub">Complex faults, report findings</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card amber">
+        <div><div class="mnum">Month 28</div><div class="mtitle">Pathway — allocated time</div><div class="msub">Discipline-specific duty 3 of 5</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 29</div><div class="mtitle">Improvement project</div><div class="msub">Lean CI, deliver workplace project (D8)</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card teal">
+        <div><div class="mnum">Month 30</div><div class="mtitle">Advanced diagnostics</div><div class="msub">Multi-system, complex fault solving</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card amber">
+        <div><div class="mnum">Month 31</div><div class="mtitle">Pathway — allocated time</div><div class="msub">Discipline-specific duty 4 of 5</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card amber">
+        <div><div class="mnum">Month 32</div><div class="mtitle">Pathway — allocated time</div><div class="msub">Discipline-specific duty 5 of 5</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card gray">
+        <div><div class="mnum">Month 33</div><div class="mtitle">Portfolio consolidation</div><div class="msub">Map all evidence to KSBs, sign-off</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">EPA mock sequence — 3 months before gateway (M34–M36)</div>
+    <div class="grid3">
+
+      <div class="card purple">
+        <div><div class="mnum">Month 34</div><div class="mtitle">Mock EPA — knowledge test</div><div class="msub">Practice test, portfolio review, gap analysis</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card purple">
+        <div><div class="mnum">Month 35</div><div class="mtitle">Mock EPA — practical task</div><div class="msub">Simulated observation, evidence check</div></div>
+        <div class="badges"><span class="badge c">Coaching</span></div>
+      </div>
+
+      <div class="card purple">
+        <div><div class="mnum">Month 36</div><div class="mtitle">Mock EPA — prof. discussion</div><div class="msub">Mock interview, reflection, readiness</div></div>
+        <div class="badges"><span class="badge c">Coaching</span><span class="badge t">Tripartite</span></div>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">Gateway &amp; EPA — final 4 months (M37–M40)</div>
+    <div class="grid4">
+
+      <div class="card purple">
+        <div><div class="mnum">Month 37</div><div class="mtitle">Gateway</div><div class="msub">Portfolio sign-off, EPA registration</div></div>
+        <div class="badges"><span class="badge t">Tripartite</span></div>
+      </div>
+
+      <div class="card purple">
+        <div><div class="mnum">Month 38</div><div class="mtitle">EPA — knowledge test</div><div class="msub">Formal multiple-choice assessment</div></div>
+        <div class="badges"></div>
+      </div>
+
+      <div class="card purple">
+        <div><div class="mnum">Month 39</div><div class="mtitle">EPA — practical observation</div><div class="msub">Workplace observation by EPAO</div></div>
+        <div class="badges"></div>
+      </div>
+
+      <div class="card purple">
+        <div><div class="mnum">Month 40</div><div class="mtitle">EPA — prof. discussion</div><div class="msub">Interview &amp; outcome: Pass / Distinction</div></div>
+        <div class="badges"></div>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <div class="leg"><div class="dot teal"></div>Advanced core units (D1–D8)</div>
+      <div class="leg"><div class="dot amber"></div>Option pathway — allocated time (discipline TBC)</div>
+      <div class="leg"><div class="dot purple"></div>EPA mock &amp; end-point assessment</div>
+      <div class="leg"><div class="dot gray"></div>Review, portfolio &amp; gateway</div>
+      <div class="leg"><div class="dot purple"></div>Tripartite — quarterly (M27, M30, M33, M36)</div>
+    </div>
+  </div>
+
+  <script>
+    function show(i) {
+      document.querySelectorAll('.tab').forEach((t, n) => t.classList.toggle('active', n === i));
+      document.querySelectorAll('.panel').forEach((p, n) => p.classList.toggle('active', n === i));
+    }
+  </script>
+
+</body>
+</html>
